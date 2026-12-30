@@ -6,10 +6,10 @@ signal day_changed(day_index: int, day_name: String)
 #------------------------------------------------------------------------------#
 # Global Enumerations
 enum TimeSlot {
-	MIDNIGHT, WITCHING_HOUR, TRANQUIL_HOUR,
-	EARLY_MORNING, MORNING, LATE_MORNING,
+	MIDNIGHT, WITCHING_HOUR, TRANQUIL_HOUR, 
+	EARLY_MORNING, MORNING, LATE_MORNING, 
 	NOON, AFTERNOON, LATE_AFTERNOON,
-	EARLY_EVENING, EVENING, LATE_EVENING
+	EARLY_EVENING, EVENING, LATE_EVENING 
 }
 #------------------------------------------------------------------------------#
 # Variables
@@ -36,10 +36,10 @@ func advance_time(blocks: int = 1) -> void: # One Block = 2 Hours
 #------------------------------------------------------------------------------#
 # Getters
 # Get Weekday String
-func get_weekday() -> String: return weekday[clampi(current_day, 0, weekday.size())]
+func get_weekday() -> String: return weekday[clampi(current_day, 0, weekday.size() - 1)]
 # Get Time String
 func get_time() -> String: return TimeSlot.keys()[current_time].capitalize()
 # Get Nighttime Bool
 func is_nighttime() -> bool:
-	if current_time >= TimeSlot.EARLY_MORNING && current_time <= TimeSlot.EVENING: return true
+	if current_time < TimeSlot.EARLY_MORNING || current_time >= TimeSlot.EVENING: return true
 	return false
