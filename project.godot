@@ -10,13 +10,14 @@ config_version=5
 
 [application]
 
-config/name="Week of Roses"
+config/name="Gilded Cage"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
 Clock="*uid://2f340br504et"
+Party="*uid://bre2cwhs0akpu"
 
 [display]
 
