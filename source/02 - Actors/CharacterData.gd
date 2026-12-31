@@ -17,6 +17,7 @@ enum DamageID {
 }
 #------------------------------------------------------------------------------#
 # Variables
+# Exported Variables
 # Profile
 @export_group("Profile") ## Profile & Characteristics
 @export var profile_id: String = ""
@@ -83,7 +84,7 @@ var health_track: Array[DamageID] = []
 @export_range(0, 10, 1, "prefer_slider") var willpower_spent: int = 0
 # Fuel
 @export_enum(
-	"None", "Blood", "Conviction", "Glamour", "Gnosis", "Pathos", "Quintessence"
+	"None", "Blood", "Conviction", "Corpus", "Glamour", "Gnosis", "Pathos", "Quintessence"
 ) var fuel_name: String = "None"
 @export_range(0, 10, 1, "prefer_slider") var fuel: int = 5
 @export_range(0, 10, 1, "prefer_slider") var fuel_spent: int = 0

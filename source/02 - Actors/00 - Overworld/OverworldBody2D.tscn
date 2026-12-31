@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cgjqogsg16nku"]
+
+[ext_resource type="Script" uid="uid://ek0dex6bv5ju" path="res://source/02 - Actors/00 - Overworld/OverworldBody2D.gd" id="1_2g8iq"]
+[ext_resource type="Texture2D" uid="uid://b6bqvsbl613dn" path="res://assets/placeholder.png" id="2_yhho8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a1j8a"]
+size = Vector2(12, 12)
+
+[node name="OverworldBody2D" type="CharacterBody2D" unique_id=1668423932]
+script = ExtResource("1_2g8iq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1977243443]
+texture = ExtResource("2_yhho8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1795313682]
+shape = SubResource("RectangleShape2D_a1j8a")

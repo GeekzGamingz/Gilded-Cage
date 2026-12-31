@@ -12,10 +12,10 @@ config_version=5
 
 config/name="Gilded Cage"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
 
 [autoload]
 
+Globals="*uid://b8lswv8riiog4"
 Clock="*uid://2f340br504et"
 Party="*uid://bre2cwhs0akpu"
 Story="*uid://cy70cr2xprue"
@@ -32,4 +32,5 @@ window/stretch/aspect="expand"
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"

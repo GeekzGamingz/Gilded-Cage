@@ -50,7 +50,7 @@ func get_type(actor: String, target: String, type: String) -> int:
 func get_tier(actor: String, target: String) -> BondTier:
 	var link: Dictionary = _setget_link(actor, target)
 	# Average of Connection & Trust with Appearance Adding to Total
-	var depth: float = ((link["connection"] + link["trust"]) / 2) + link["appeal"]
+	var depth: float = ((link["connection"] + link["trust"]) / 2.0) + link["appeal"]
 	if depth <= -16: return BondTier.HOSTILE
 	elif depth <= -11: return BondTier.HATED
 	elif depth <= -6: return BondTier.RESENTED
