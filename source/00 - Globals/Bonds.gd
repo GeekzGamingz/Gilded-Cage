@@ -27,7 +27,7 @@ func set_bond(actor: String, target: String, bond: String, value: int) -> int:
 	var link: Dictionary = _setget_link(actor, target)
 	var bond_index: String = bond.to_lower()
 	if !link.has(bond_index):
-		push_error("Bonds: Invalid Bond Type [%s]!")
+		push_error("Bonds: Invalid Bond Type [%s]!" % bond_index)
 		return 0
 	link[bond_index] = clampi(link[bond_index] + value, -15, 15)
 	bond_changed.emit(actor, target, bond_index, link[bond_index])
@@ -50,7 +50,7 @@ func get_type(actor: String, target: String, type: String) -> int:
 func get_tier(actor: String, target: String) -> BondTier:
 	var link: Dictionary = _setget_link(actor, target)
 	# Average of Connection & Trust with Appearance Adding to Total
-	var depth: float = (link["connection"] + link["trust"] / 2) + link["appeal"]
+	var depth: float = ((link["connection"] + link["trust"]) / 2) + link["appeal"]
 	if depth <= -16: return BondTier.HOSTILE
 	elif depth <= -11: return BondTier.HATED
 	elif depth <= -6: return BondTier.RESENTED
