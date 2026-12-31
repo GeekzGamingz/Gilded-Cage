@@ -34,7 +34,7 @@ func advance_time(blocks: int = 1) -> void: # One Block = 2 Hours
 		else: current_time = next_block
 	time_advanced.emit(get_weekday(), get_time())
 #------------------------------------------------------------------------------#
-# Getters
+# Global Helpers
 # Get Weekday String
 func get_weekday() -> String: return weekday[clampi(current_day, 0, weekday.size() - 1)]
 # Get Time String

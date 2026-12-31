@@ -18,6 +18,8 @@ config/icon="res://icon.svg"
 
 Clock="*uid://2f340br504et"
 Party="*uid://bre2cwhs0akpu"
+Story="*uid://cy70cr2xprue"
+Bonds="*uid://crw87roq2uwur"
 
 [display]
 
