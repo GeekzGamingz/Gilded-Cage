@@ -3,8 +3,10 @@ class_name OverworldBody2D
 #------------------------------------------------------------------------------#
 # Variables
 # Bools
-var grid_direction: Vector2 = Vector2.ZERO
 var moving: bool = false
+# Vectors
+var direction: Vector2 = Vector2.ZERO
+var grid_direction: Vector2 = Vector2.ZERO
 # Exported Variables
 @export var speed: float = 0.35
 @export var delay: float = 0.1
@@ -13,13 +15,20 @@ var moving: bool = false
 #------------------------------------------------------------------------------#
 # Functions
 # Custom Functions
-func apply_movement(direction: Vector2) -> void:
+# Movement
+func move_direction() -> void: pass # Overwritten by Inherited Scene
+func apply_movement(input_direction: Vector2) -> void:
+	# Stop if Already Moving
+	if moving || input_direction == Vector2.ZERO: return
+	# Check Input Direction
 	var movement = Vector2.ZERO
-	if direction.y > 0: movement = Vector2.DOWN
-	elif direction.y < 0: movement = Vector2.UP
-	elif direction.x > 0: movement = Vector2.RIGHT
-	elif direction.x < 0: movement = Vector2.LEFT
+	if input_direction.y > 0: movement = Vector2.DOWN
+	elif input_direction.y < 0: movement = Vector2.UP
+	elif input_direction.x > 0: movement = Vector2.RIGHT
+	elif input_direction.x < 0: movement = Vector2.LEFT
+	# Assign Values
 	grid_direction = movement
+	moving = true
 	var new_position = global_position + (grid_direction * Globals.TILE_SIZE_OW)
 	#Tween Position
 	var tween = create_tween()

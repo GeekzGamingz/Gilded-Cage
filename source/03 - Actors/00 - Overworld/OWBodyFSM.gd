@@ -4,7 +4,7 @@ class_name OverworldBodyFSM
 #------------------------------------------------------------------------------#
 #Variables
 #OnReady Variables
-@onready var actor: Node2D = get_node("../..")
+@onready var actor: OverworldBody2D = get_node("../..")
 @onready var state_output: Label = actor.get_node("Outputs/StateOutput")
 #------------------------------------------------------------------------------#
 #Ready
@@ -24,22 +24,27 @@ func _process(_delta: float) -> void:
 #State Machine
 #State Logistics
 func state_logic(_delta):
-	actor.move_direction()
-	actor.apply_movement(actor.direction)
+	if !actor.moving:
+		actor.move_direction()
+		actor.apply_movement(actor.direction)
 	match(state):
 		states.idle: pass
 #State Transitions
 @warning_ignore("unused_parameter")
 func transitions(delta):
+	#if actor.moving: return null
+	if actor.direction == Vector2.ZERO:
+		if state != states.idle: return states.idle
+		return null
 	match(state):
 		#Idle
-		states.idle: return map_move()
+		states.idle: pass
 		#Walk
-		states.walk_north: return map_move()
-		states.walk_south: return map_move()
-		states.walk_west: return map_move()
-		states.walk_east: return map_move()
-	return null
+		states.walk_north: pass
+		states.walk_south: pass
+		states.walk_west: pass
+		states.walk_east: pass
+	return map_move()
 #Enter State
 @warning_ignore("unused_parameter")
 func state_enter(new_state, old_state):
@@ -56,9 +61,8 @@ func state_exit(old_state, new_state):
 		states.idle: pass
 #------------------------------------------------------------------------------#
 func map_move():
-	if actor.grid_direction != Vector2.ZERO && !actor.moving:
-		if actor.direction.y < 0: return states.walk_north
-		elif actor.direction.y > 0: return states.walk_south
-		elif actor.direction.x < 0: return states.walk_west
-		elif actor.direction.x > 0: return states.walk_east
-	elif actor.grid_direction == Vector2.ZERO: return states.idle
+	if actor.direction.y < 0: return states.walk_north
+	elif actor.direction.y > 0: return states.walk_south
+	elif actor.direction.x < 0: return states.walk_west
+	elif actor.direction.x > 0: return states.walk_east
+	return states.idle

@@ -1,7 +1,5 @@
 extends OverworldBody2D
 #------------------------------------------------------------------------------#
-var direction: Vector2 = Vector2.ZERO
-#------------------------------------------------------------------------------#
 #Functions
 #Ready Function
 func _ready() -> void:

@@ -31,7 +31,7 @@ func advance_time(blocks: int = 1) -> void: # One Block = 2 Hours
 			current_time = TimeSlot.MIDNIGHT
 			current_day = mini(current_day + 1, weekday.size() - 1)
 			day_changed.emit(current_day, get_weekday())
-		else: current_time = next_block
+		else: current_time = next_block as TimeSlot
 	time_advanced.emit(get_weekday(), get_time())
 #------------------------------------------------------------------------------#
 # Global Helpers

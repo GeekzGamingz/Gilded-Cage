@@ -27,6 +27,7 @@ func state_enter(state_new: int, state_old: int): pass
 func state_exit(state_old: int, state_new: int): pass
 #Set State
 func state_set(state_new: int):
+	if state_new == state: return
 	state_prev = state
 	state = state_new
 	if state_prev != null: state_exit(state_prev, state_new)
