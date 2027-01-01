@@ -8,11 +8,13 @@ var moving: bool = false
 # Exported Variables
 @export var speed: float = 0.35
 @export var delay: float = 0.1
+# OnReady Variables
+@onready var fsm: Node2D = $Scripts/StateMachine
 #------------------------------------------------------------------------------#
 # Functions
 # Custom Functions
 func apply_movement(direction: Vector2) -> void:
-	var movement = Vector2.DOWN
+	var movement = Vector2.ZERO
 	if direction.y > 0: movement = Vector2.DOWN
 	elif direction.y < 0: movement = Vector2.UP
 	elif direction.x > 0: movement = Vector2.RIGHT

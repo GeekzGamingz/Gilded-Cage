@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://srn6hq11dy1v"]
+
+[ext_resource type="PackedScene" uid="uid://cgjqogsg16nku" path="res://source/03 - Actors/00 - Overworld/OverworldBody2D.tscn" id="1_iqox8"]
+[ext_resource type="Script" uid="uid://djowihj3vadh8" path="res://source/03 - Actors/00 - Overworld/00 - Player/OverworldPlayer.gd" id="2_t0xno"]
+[ext_resource type="Script" uid="uid://bfen55isonfdx" path="res://source/03 - Actors/00 - Overworld/00 - Player/OWPlayerFSM.gd" id="3_1ny0e"]
+
+[node name="OverworldPlayer" unique_id=1668423932 instance=ExtResource("1_iqox8")]
+script = ExtResource("2_t0xno")
+
+[node name="StateMachine" parent="Scripts" parent_id_path=PackedInt32Array(1356469893) index="0" unique_id=1934806797]
+script = ExtResource("3_1ny0e")

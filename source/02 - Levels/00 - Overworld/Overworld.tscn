@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c5hbinrbicw20"]
+
+[ext_resource type="PackedScene" uid="uid://srn6hq11dy1v" path="res://source/03 - Actors/00 - Overworld/00 - Player/OverworldPlayer.tscn" id="1_15ulo"]
+
+[node name="Overworld" type="Node2D" unique_id=1362274483]
+
+[node name="OverworldPlayer" parent="." unique_id=1668423932 instance=ExtResource("1_15ulo")]
+position = Vector2(502, 277)

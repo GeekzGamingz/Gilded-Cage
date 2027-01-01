@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://cgjqogsg16nku"]
+
+[ext_resource type="Script" uid="uid://ek0dex6bv5ju" path="res://source/03 - Actors/00 - Overworld/OverworldBody2D.gd" id="1_vgwnv"]
+[ext_resource type="Script" uid="uid://i1v14fa8mwbw" path="res://source/03 - Actors/00 - Overworld/OWBodyFSM.gd" id="2_3cdx5"]
+[ext_resource type="Texture2D" uid="uid://b6bqvsbl613dn" path="res://assets/placeholder.png" id="2_r5hi8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a1j8a"]
+size = Vector2(12, 12)
+
+[node name="OverworldBody2D" type="CharacterBody2D" unique_id=1668423932]
+script = ExtResource("1_vgwnv")
+
+[node name="Scripts" type="Node2D" parent="." unique_id=1356469893]
+
+[node name="StateMachine" type="Node2D" parent="Scripts" unique_id=1934806797]
+script = ExtResource("2_3cdx5")
+
+[node name="Sprites" type="Node2D" parent="." unique_id=439287688]
+
+[node name="BaseSprite" type="Sprite2D" parent="Sprites" unique_id=1977243443]
+texture = ExtResource("2_r5hi8")
+
+[node name="Outputs" type="Node2D" parent="." unique_id=1954687335]
+
+[node name="StateOutput" type="Label" parent="Outputs" unique_id=900662362]
+offset_left = -24.0
+offset_top = -20.0
+offset_right = 24.0
+offset_bottom = -8.0
+theme_override_font_sizes/font_size = 8
+text = "State"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1795313682]
+shape = SubResource("RectangleShape2D_a1j8a")
