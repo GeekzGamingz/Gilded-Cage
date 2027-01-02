@@ -32,19 +32,15 @@ func state_logic(_delta):
 #State Transitions
 @warning_ignore("unused_parameter")
 func transitions(delta):
-	#if actor.moving: return null
-	if actor.direction == Vector2.ZERO:
-		if state != states.idle: return states.idle
-		return null
 	match(state):
 		#Idle
-		states.idle: pass
+		states.idle: return map_move()
 		#Walk
-		states.walk_north: pass
-		states.walk_south: pass
-		states.walk_west: pass
-		states.walk_east: pass
-	return map_move()
+		states.walk_north: return map_move()
+		states.walk_south: return map_move()
+		states.walk_west: return map_move()
+		states.walk_east: return map_move()
+	return null
 #Enter State
 @warning_ignore("unused_parameter")
 func state_enter(new_state, old_state):
@@ -60,8 +56,10 @@ func state_exit(old_state, new_state):
 	match(old_state):
 		states.idle: pass
 #------------------------------------------------------------------------------#
+# General Map Movement
 func map_move():
-	if actor.direction.y < 0: return states.walk_north
+	if actor.direction == Vector2.ZERO: return states.idle
+	elif actor.direction.y < 0: return states.walk_north
 	elif actor.direction.y > 0: return states.walk_south
 	elif actor.direction.x < 0: return states.walk_west
 	elif actor.direction.x > 0: return states.walk_east
